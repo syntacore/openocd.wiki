@@ -49,6 +49,6 @@ Print `help` to show list of commands.
 For example:
 ```
 halt
-arm reg
+reg pc
 ```
 Enter the `shutdown` command to close remote _OpenOCD_ application.
