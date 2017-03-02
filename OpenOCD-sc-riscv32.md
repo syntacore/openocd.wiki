@@ -33,7 +33,9 @@ To deinstall library and headers
 sudo make uninstall
 ```
 ## OpenOCD run
-Run `OpenOCD` as TCP server with selected configuration files.
+Run `OpenOCD` as TCP server with selected configuration files (even without install).
+
+Use _sudo_ if policy for your USB device is not configured.
 
 For example _./tcl_ folder contains set of configuration files, using _olimex-arm-usb-ocd_ interface for _syntacore_riscv32i_ 2 TAPs target:
 ```
