@@ -35,9 +35,9 @@ sudo make uninstall
 ## OpenOCD run
 Run `OpenOCD` as TCP server with selected configuration files.
 
-For example _./tcl_ folder contains set of configuration files, using _jtagkey ftdi_ interface for _lpc2478_ board:
+For example _./tcl_ folder contains set of configuration files, using _olimex-arm-usb-ocd_ interface for _syntacore_riscv32i_ 2 TAPs target:
 ```
-src/openocd -s ./tcl -f interface/ftdi/jtagkey.cfg -f target/lpc2478.cfg
+sudo src/openocd -f tcl/interface/ftdi/olimex-arm-usb-ocd.cfg -f tcl/target/syntacore_riscv32i_2tap.cfg |& tee ocd.log
 ```
 After initialization _OpenOCD_ waiting for command from the network.
 ## _OpenOCD_ remote session
@@ -48,7 +48,15 @@ telnet localhost 4444
 Print `help` to show list of commands.
 For example:
 ```
+targets
+targets sc_rv32i0.cpu
+targets
 halt
 reg pc
+load_image /home/tools32i/test/scr5-baremetal-example/build/scr-test.elf
+resume 0x200
+halt
+reg pc
+shutdown
 ```
 Enter the `shutdown` command to close remote _OpenOCD_ application.
