@@ -48,15 +48,11 @@ telnet localhost 4444
 Print `help` to show list of commands.
 For example:
 ```
-targets
 targets sc_rv32i0.cpu
-targets
 halt
-reg pc
 load_image /home/tools32i/test/scr5-baremetal-example/build/scr-test.elf
 resume 0x200
 halt
-reg pc
 shutdown
 ```
 Enter the `shutdown` command to close remote _OpenOCD_ application.
