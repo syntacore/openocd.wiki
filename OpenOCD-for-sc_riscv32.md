@@ -24,7 +24,16 @@ Go to working directory and create `Makefile`
 Invoke the `make`
 
 ~~~sh
-nice make -j
+touch src/openocd.c && time nice make -j
+~~~
+
+Call of `touch src/openocd.c` updates build timestamp and git version
+~~~
+$ src/openocd --version
+Open On-Chip Debugger 0.10.0+dev-00920-g98813c7 (2017-08-22-18:02)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
 ~~~
 
 ## Install _OpenOCD_
