@@ -15,19 +15,30 @@ git clone -b syntacore_riscv32i --recursive https://github.com/syntacore/openocd
 ## Build OpenOCD
 See http://elinux.org/Compiling_OpenOCD
 
-Go to working directory and create `Makefile`
-
+### Invoke `bootstrap` script
 ~~~sh
 ./bootstrap
+~~~
+
+### Configure build
+~~~sh
 ./configure --enable-maintainer-mode --disable-werror --enable-ftdi
 ~~~
-Invoke the `make`
+
+For other configuration options see
+~~~sh
+./configure --help
+~~~
+
+Also check configuration of `jimtcl`, especially list of `--with-ext=""`.
+
+### Invoke the `make`
 
 ~~~sh
 touch src/openocd.c && time nice make -j
 ~~~
 
-Call of `touch src/openocd.c` updates build timestamp and git version
+Call of `touch src/openocd.c` updates `openocd` banner by git-based version and build timestamp:
 ~~~
 $ src/openocd --version
 Open On-Chip Debugger 0.10.0+dev-00920-g98813c7 (2017-08-22-18:02)
