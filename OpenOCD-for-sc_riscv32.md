@@ -72,6 +72,7 @@ sudo src/openocd -f tcl/interface/ftdi/olimex-arm-usb-ocd.cfg -f tcl/target/synt
 After initialization _OpenOCD_ waiting for command from the network.
 
 ## _OpenOCD_ remote session
+### `telnet`
 Run telnet application in other console:
 
 ~~~sh
@@ -102,4 +103,56 @@ halt
 
 # shutdown openocd server
 shutdown
+~~~
+
+### gdb
+Run riscv32 `gdb`:
+
+~~~bash
+$ riscv32-unknown-elf-gdb
+~~~
+
+~~~
+GNU gdb (GDB) 7.11.50.20160212-git
+Copyright (C) 2016 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.  Type "show copying"
+and "show warranty" for details.
+This GDB was configured as "--host=x86_64-pc-linux-gnu --target=riscv32-unknown-elf".
+Type "show configuration" for configuration details.
+For bug reporting instructions, please see:
+<http://www.gnu.org/software/gdb/bugs/>.
+Find the GDB manual and other documentation resources online at:
+<http://www.gnu.org/software/gdb/documentation/>.
+For help, type "help".
+Type "apropos word" to search for commands related to "word".
+~~~~
+
+Connect `gdb` with `openocd`:
+~~~
+(gdb) target remote localhost:3333
+Remote debugging using localhost:3333
+~~~
+
+**Note**: `openocd` target should be in `halt` state before `target remote` command. `gdb` try to read general purpose register by `G` (gdb serial protocol) instruction during connection. `openocd` return the error "Target is not halted" if target is in `running` state.
+
+`openocd` terminates `telnet` connection if `gdb` connection established.
+
+Following `gdb` debug session can use both `gdb` and `openocd` commands.
+Use `monitor` `gdb` command to send `openocd` command.
+~~~
+0xffff6af8 in ?? ()
+(gdb) x/i $pc
+   0xffff6af8:	andi	a5,a5,1
+(gdb) monitor shutdown
+shutdown command invoked
+(gdb) q
+A debugging session is active.
+
+	Inferior 1 [Remote target] will be detached.
+
+Quit anyway? (y or n) y
+Detaching from program: , Remote target
+Remote connection closed
 ~~~
