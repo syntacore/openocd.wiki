@@ -30,7 +30,9 @@ For other configuration options see
 ./configure --help
 ~~~
 
-Also check configuration of `jimtcl`, especially list of `--with-ext=""` or try to configure by default:
+Also check configuration of `jimtcl`, especially list of `--with-ext=""`.
+Most of extensions are disabled in commit [56d163c (jimtcl: update to 0.77, the current version, enable only specific modules)](https://github.com/syntacore/openocd/commit/56d163ce79510c7756567df00ae54155757eaa0f#diff-67e997bcfdac55191033d57a16d1408a).
+Try to re-configure by default:
 
 ~~~sh
 cd jimtcl && ./configure && cd ..
