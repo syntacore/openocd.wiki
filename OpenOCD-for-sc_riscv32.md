@@ -30,7 +30,11 @@ For other configuration options see
 ./configure --help
 ~~~
 
-Also check configuration of `jimtcl`, especially list of `--with-ext=""`.
+Also check configuration of `jimtcl`, especially list of `--with-ext=""` or try to configure by default:
+
+~~~sh
+cd jimtcl && ./configure && cd ..
+~~~
 
 ### Invoke the `make`
 
