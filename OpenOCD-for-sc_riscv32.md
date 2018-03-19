@@ -10,7 +10,10 @@ Clone any available repository to working directory
 
 ~~~sh
 export OPENOCD_SRC_DIR=your_OpenOCD_source_directory
-git clone -b syntacore --recursive https://github.com/syntacore/openocd.git ${OPENOCD_SRC_DIR}
+
+git clone --branch syntacore --recursive -- \
+https://github.com/syntacore/openocd.git \
+${OPENOCD_SRC_DIR}
 ~~~
 
 ## Build OpenOCD
@@ -19,6 +22,7 @@ See http://elinux.org/Compiling_OpenOCD
 ### Invoke `bootstrap` script
 ~~~sh
 cd ${OPENOCD_SRC_DIR}
+
 ./bootstrap
 ~~~
 
@@ -31,12 +35,14 @@ export OPENOCD_BLD_DIR=${OPENOCD_SRC_DIR}
 or create additional build directory
 ~~~sh
 export OPENOCD_BLD_DIR=your_build_dir
+
 mkdir -p ${OPENOCD_BLD_DIR}
 ~~~
 
 ### Configure build
 ~~~sh
 cd ${OPENOCD_BLD_DIR}
+
 ${OPENOCD_SRC_DIR}/configure --enable-maintainer-mode --enable-ftdi [--disable-werror] [--disable-target64]
 ~~~
 
