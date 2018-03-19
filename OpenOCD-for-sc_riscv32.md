@@ -74,8 +74,8 @@ For bug reports, read
 ## Install _OpenOCD_
 If build is successful, you can run it from `${OPENOCD_BLD_DIR}/src` directory or install `OpenOCD` and headers.
 
-By default, `make install' will install all the files in `/usr/local/bin', `/usr/local/lib' etc.
-You can specify an installation prefix other than `/usr/local' using `--prefix' argument of `configure`, for instance `--prefix=$HOME'.
+By default, `make install` will install all the files in `/usr/local/bin`, `/usr/local/lib` etc.
+You can specify an installation prefix other than `/usr/local` using `--prefix` argument of `configure`, for instance `--prefix=$HOME`.
 
 ~~~sh
 sudo make install
@@ -95,7 +95,11 @@ Use _sudo_ if policy for your USB device is not configured.
 For example _./tcl_ folder contains set of configuration files, using _olimex-arm-usb-ocd-h_ interface for syntacore_riscv32_v2 (priv spec 1.10) target:
 
 ~~~sh
-sudo ${OPENOCD_BLD_DIR}/src/openocd -s ${OPENOCD_SRC_DIR}/tcl -f interface/ftdi/olimex-arm-usb-ocd-h.cfg -f target/syntacore_riscv32_v2.cfg |& tee ocd.log
+sudo ${OPENOCD_BLD_DIR}/src/openocd \
+-s ${OPENOCD_SRC_DIR}/tcl \
+-f interface/ftdi/olimex-arm-usb-ocd-h.cfg \
+-f target/syntacore_riscv32_v2.cfg \
+|& tee ocd.log
 ~~~
 
 After initialization _OpenOCD_ waiting for command from the network.
