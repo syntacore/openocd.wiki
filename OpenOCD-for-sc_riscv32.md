@@ -9,7 +9,8 @@ sudo apt-get install make libtool autoconf texinfo libusb-dev doxygen
 Clone any available repository to working directory
 
 ~~~sh
-git clone -b syntacore_riscv32i --recursive https://github.com/syntacore/openocd.git
+export OPENOCD_SRC_DIR=your_OpenOCD_source_directory
+git clone -b syntacore --recursive https://github.com/syntacore/openocd.git ${OPENOCD_SRC_DIR}
 ~~~
 
 ## Build OpenOCD
@@ -17,17 +18,33 @@ See http://elinux.org/Compiling_OpenOCD
 
 ### Invoke `bootstrap` script
 ~~~sh
+cd ${OPENOCD_SRC_DIR}
 ./bootstrap
+~~~
+
+You can build openocd in ${OPENOCD_SRC_DIR} 
+
+~~~sh
+export OPENOCD_BLD_DIR=${OPENOCD_SRC_DIR}
+~~~
+
+or create additional build directory
+~~~sh
+export OPENOCD_BLD_DIR=your_build_dir
+mkdir -p ${OPENOCD_BLD_DIR}
 ~~~
 
 ### Configure build
 ~~~sh
-./configure --enable-maintainer-mode --disable-werror --enable-ftdi
+cd ${OPENOCD_BLD_DIR}
+${OPENOCD_SRC_DIR}/configure --enable-maintainer-mode --enable-ftdi [--disable-werror] [--disable-target64]
 ~~~
+
+Arguments `--disable-werror` and `--disable-target64` are optional
 
 For other configuration options see
 ~~~sh
-./configure --help
+${OPENOCD_SRC_DIR}/configure --help
 ~~~
 
 Also check configuration of `jimtcl`, especially list of `--with-ext=""`.
@@ -35,18 +52,19 @@ Most of extensions are disabled in commit [56d163c (jimtcl: update to 0.77, the 
 Try to re-configure by default:
 
 ~~~sh
-cd jimtcl && ./configure && cd ..
+cd ${OPENOCD_BLD_DIR}/jimtcl && ${OPENOCD_SRC_DIR}/jimtcl/configure && cd ..
 ~~~
 
 ### Invoke the `make`
 
 ~~~sh
-touch src/openocd.c && time nice make -j
+touch ${OPENOCD_SRC_DIR}/src/openocd.c && time nice make -C ${OPENOCD_BLD_DIR} -j
 ~~~
 
-Call of `touch src/openocd.c` updates `openocd` banner by git-based version and build timestamp:
+Call of `touch ${OPENOCD_SRC_DIR}/src/openocd.c` updates `openocd` banner by git-based version and build timestamp:
+
 ~~~
-$ src/openocd --version
+$ ${OPENOCD_BLD_DIR}/src/openocd --version
 Open On-Chip Debugger 0.10.0+dev-00920-g98813c7 (2017-08-22-18:02)
 Licensed under GNU GPL v2
 For bug reports, read
@@ -54,12 +72,16 @@ For bug reports, read
 ~~~
 
 ## Install _OpenOCD_
-If build is successful, you can install `OpenOCD` and headers
+If build is successful, you can run it from `${OPENOCD_BLD_DIR}/src` directory or install `OpenOCD` and headers.
+
+By default, `make install' will install all the files in `/usr/local/bin', `/usr/local/lib' etc.
+You can specify an installation prefix other than `/usr/local' using `--prefix' argument of `configure`, for instance `--prefix=$HOME'.
 
 ~~~sh
 sudo make install
 ~~~
-To deinstall library and headers
+
+To uninstall library and headers
 
 ~~~sh
 sudo make uninstall
@@ -70,11 +92,12 @@ Run `OpenOCD` as TCP server with selected configuration files (even without inst
 
 Use _sudo_ if policy for your USB device is not configured.
 
-For example _./tcl_ folder contains set of configuration files, using _olimex-arm-usb-ocd_ interface for _syntacore_riscv32i_ 2 TAPs target:
+For example _./tcl_ folder contains set of configuration files, using _olimex-arm-usb-ocd-h_ interface for syntacore_riscv32_v2 (priv spec 1.10) target:
 
 ~~~sh
-sudo src/openocd -f tcl/interface/ftdi/olimex-arm-usb-ocd.cfg -f tcl/target/syntacore_riscv32i_2tap.cfg |& tee ocd.log
+sudo ${OPENOCD_BLD_DIR}/src/openocd -s ${OPENOCD_SRC_DIR}/tcl -f interface/ftdi/olimex-arm-usb-ocd-h.cfg -f target/syntacore_riscv32_v2.cfg |& tee ocd.log
 ~~~
+
 After initialization _OpenOCD_ waiting for command from the network.
 
 ## _OpenOCD_ remote session
@@ -93,7 +116,7 @@ For example:
 targets
 
 # set core #0 as current core (usually for multicore configuration all but #0 cores are in parking state)
-targets sc_rv32i0.cpu
+targets scr.cpu
 
 # halt core (debug mode state)
 halt
