@@ -94,7 +94,7 @@ sudo make uninstall
 ## OpenOCD run
 Run `OpenOCD` as TCP server with selected configuration files (even without install).
 
-Use _sudo_ if policy for your USB device is not configured.
+Use _sudo_ if policy for your USB device is not configured (edit /etc/udev/rules.d/olimex-arm-usb-ocd.rules).
 
 For example _./tcl_ folder contains set of configuration files, using _olimex-arm-usb-ocd-h_ interface for syntacore_riscv32_v2 (priv spec 1.10) target:
 
@@ -115,6 +115,7 @@ sudo ${OPENOCD_BLD_DIR}/src/openocd \
 -f target/syntacore_riscv.cfg \
 |& tee ocd.log
 ~~~
+
 
 After initialization _OpenOCD_ waiting for command from the network.
 
