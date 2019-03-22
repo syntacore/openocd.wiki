@@ -2,7 +2,7 @@
 ## Packages
 You will need to install several packages to compile and run _OpenOCD_. Open a terminal window and type:
 ```
-sudo apt-get install make libtool autoconf texinfo libusb-dev doxygen
+sudo apt-get install pkg-config make libtool autoconf texinfo libusb-1.0-0-dev libusb-dev doxygen
 ```
 # _OpenOCD_
 ## Clone _OpenOCD_
@@ -43,10 +43,8 @@ mkdir -p ${OPENOCD_BLD_DIR}
 ~~~sh
 cd ${OPENOCD_BLD_DIR}
 
-${OPENOCD_SRC_DIR}/configure --enable-maintainer-mode --enable-ftdi [--disable-werror] [--disable-target64]
+${OPENOCD_SRC_DIR}/configure --enable-maintainer-mode --enable-ftdi --disable-werror --enable-target64
 ~~~
-
-Arguments `--disable-werror` and `--disable-target64` are optional
 
 For other configuration options see
 ~~~sh
