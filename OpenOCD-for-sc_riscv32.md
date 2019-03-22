@@ -106,6 +106,16 @@ sudo ${OPENOCD_BLD_DIR}/src/openocd \
 |& tee ocd.log
 ~~~
 
+For "RISC-V External Debug Support Version 0.13-DRAFT" `riscv` target:
+
+~~~sh
+sudo ${OPENOCD_BLD_DIR}/src/openocd \
+-s ${OPENOCD_SRC_DIR}/tcl \
+-f interface/ftdi/olimex-arm-usb-ocd-h.cfg \
+-f target/syntacore_riscv.cfg \
+|& tee ocd.log
+~~~
+
 After initialization _OpenOCD_ waiting for command from the network.
 
 ## _OpenOCD_ remote session
